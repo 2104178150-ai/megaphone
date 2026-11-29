@@ -18,10 +18,16 @@ no human available, your assumptions (and mark inferred fields `[inferred]` in t
    examples, the oldest issues and the first commits often reveal the original itch. Note
    what the code actually does — features the README doesn't mention are common. Read
    `.megaphone/audit.md` if it exists and copy every do-not-say item from its risk section
-   into *Claims we won't make*.
-2. **Check the alternatives' current state.** For each alternative you'll contrast with,
-   look at its latest release and its open issues/PRs for the feature you're comparing on.
-   A competitor may be about to ship it. Date-stamp every contrast claim ("as of 2026-10").
+   into *Claims we won't make*. With no audit, scan the README yourself for promises the
+   code doesn't back ("automatically", "fully compliant", "guaranteed", 「自动」「完全」 when
+   the work is really done by agent instructions or the user) and list them there.
+2. **Check the alternatives' current state.** For each alternative you'll contrast with
+   (the README's own comparisons, the platform's built-in features, and a quick GitHub
+   search for the category), look at its latest release and its open issues/PRs for the
+   feature you're comparing on. A competitor may be about to ship it. If one already has —
+   the platform itself included — drop that point from the pitch, keep only the differences
+   that still hold, and add a line to *Open questions* naming who shipped it, when, and
+   what that leaves as the difference. Date-stamp every contrast claim ("as of 2026-10").
 3. **Interview briefly** (skip anything already answered):
    - What were you doing the day you started this? What was annoying?
    - Who else has that problem? Be specific: "Go developers who ship CLIs", not "developers".
@@ -69,7 +75,8 @@ Two example columns: a developer tool and an end-user app.
   position. In a crowded category where any plain outcome line fails this, let the
   bullets carry the difference — and say so.
 - **Breath test**: can it be said aloud in one breath? (≈ 12 English words or ≈ 20 Chinese
-  characters; Latin brand names inside Chinese count as one character each.)
+  characters; a Latin word or brand name inside Chinese, like AI, MCP or GitHub, counts as one
+  character.)
 - **No-buzzword test**: remove "AI-powered", "blazing", "next-gen", "revolutionary",
   「神器」「颠覆」. Does it still say something?
 - **Founder-voice test**: every sentence in the author's voice ("I built it because…") is
@@ -115,10 +122,11 @@ README is planned (and the English one only if an English channel is).
 - Avoid: <jargon, buzzwords, internal names>
 
 ## Claims we won't make
+<!-- keep the defaults that could apply to this project; drop the rest -->
 - Legal or safety guarantees ("legal", "zero risk", "official", "零风险")
 - Wording that reads as circumvention ("bypass", "破解", "突破限制", "抓包")
 - Uses that invite misuse (e.g. looking up other people's data)
-- <anything from audit.md → Risk & readiness>
+- <items from audit.md → Risk & readiness, or from the README scan in step 1>
 
 ## Standard disclaimer (for README and posts, if the project touches other platforms)
 "<Project> is not affiliated with <platforms>. It <scope>; it does not <what it doesn't do>."
