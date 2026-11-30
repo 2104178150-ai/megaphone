@@ -129,7 +129,14 @@ posted and logged the posts.
 
 If the user asks for only one stage ("just write me a Show HN post"), go straight to that
 skill — but if `.megaphone/brief.md` doesn't exist, first write a quick brief without an
-interview: the one-liner, audience, three bullets and an *Open questions* list.
+interview: the one-liner, audience, three bullets, *Claims we won't make*, the standard
+disclaimer (if the project touches other platforms) and an *Open questions* list. Fill
+*Claims we won't make* the way `../launch-positioning/SKILL.md` step 1 does — copy the
+do-not-say items from `.megaphone/audit.md` if it exists, otherwise scan the README for
+promises the code doesn't back — and keep the default items from that skill's `brief.md`
+template that could apply. Posts and the plan check against these sections, so don't leave
+them out; use the template's headings, keeping the English name in brackets when you write
+them in another language (e.g. `## 不做的承诺 (Claims we won't make)`).
 
 ## Finish
 
