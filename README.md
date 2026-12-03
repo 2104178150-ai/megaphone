@@ -54,6 +54,7 @@ Needs: a coding agent that supports skills, and Python 3.8+ for the bundled scri
 | [Open Resume](examples/case-open-resume/) | 70 → 79 | topics and a v1.0.0 release; tagging it turned up a Docker bug the author fixed first |
 | [DragonCard](examples/case-dragoncard/) | 54 → 71 | the demo link in the About box and four topics, in one day |
 | [NutsSkills](examples/case-nutsskills/) | 75 → 79 | a one-line About and a README for its music skill; the score only sees the first |
+| [FormFlow](examples/case-formflow/) | 70 → 74 | a release and a 42-second demo video within 36 hours; a much shorter README the score counts as −4 |
 
 As of 28 November 2026 we had opened 69 issues with specific suggestions on new projects; 18 authors replied and 19 repos were changed the way we suggested. [Which fixes get taken, and how fast authors reply →](research/2026-11-outreach.md)
 

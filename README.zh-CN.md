@@ -52,6 +52,7 @@ claude plugin install megaphone@megaphone
 | [Open Resume](examples/case-open-resume/) | 70 → 79 | 加了 topics、发了 v1.0.0，打版本时顺带发现并修好了一个 Docker 启动 bug |
 | [DragonCard](examples/case-dragoncard/) | 54 → 71 | 一天内把在线 Demo 填进侧栏、加了 4 个 topics |
 | [NutsSkills](examples/case-nutsskills/) | 75 → 79 | About 缩成一句，还给音乐技能补了 README；分数只算得到前一条 |
+| [FormFlow](examples/case-formflow/) | 70 → 74 | 36 小时内发了 Release、加了 42 秒演示视频；README 大幅缩短，分数反而记 −4 |
 
 截至 2026 年 11 月 28 日，我们给新项目开了 69 个提具体建议的 issue，18 位作者回复，19 个仓库照着建议改了。[哪类建议会被采纳、作者多快回复 →](research/2026-11-outreach.zh-CN.md)
 
