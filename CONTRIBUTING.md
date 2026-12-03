@@ -111,7 +111,9 @@ python3 -m unittest discover -s tests   # launch-review script, and audit.py aga
 python3 scripts/check_sources.py        # do the playbooks' sources still say what we quote? (network)
 python3 skills/launch-audit/scripts/audit.py OWNER/REPO --readme README.md   # score a local README
 
-python3 -m http.server 8820             # keeps running; then open:
+python3 scripts/browser_tests.py        # checker tests in headless Chrome/Chromium/Edge, no clicking ("33/33 passed")
+
+python3 -m http.server 8820             # or by hand: keeps running; then open
 # checker:       http://localhost:8820/docs/
 # checker tests: http://localhost:8820/tests/
 ```
