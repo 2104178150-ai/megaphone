@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>开源项目 README 怎么写：362 个新项目的数据 — Megaphone</title>
+<meta name="description" content="我们给 2026 年 8–9 月新建的 362 个 GitHub 仓库打了分：100 星以上的项目更常有首屏截图（68% 对 40%）、开源协议、Release 和「快速开始」。按检查项逐条列出数据。">
+<link rel="canonical" href="https://2104178150-ai.github.io/megaphone/readme-study/zh/">
+<link rel="alternate" hreflang="en" href="https://2104178150-ai.github.io/megaphone/readme-study/">
+<link rel="alternate" hreflang="zh-CN" href="https://2104178150-ai.github.io/megaphone/readme-study/zh/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="开源项目 README 怎么写：362 个新项目的数据">
+<meta property="og:description" content="100 星以上的新项目，README 里哪些东西更常见，哪些根本没差别。">
+<meta property="og:url" content="https://2104178150-ai.github.io/megaphone/readme-study/zh/">
+<meta property="og:image" content="https://2104178150-ai.github.io/megaphone/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Megaphone：开源项目的 README 体检和发布工具包">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0e0d" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20132%2096'%3E%3Cpath%20d='M14%2038%2070%2016v64L14%2058Z'%20fill='%23e4531b'/%3E%3Crect%20x='5'%20y='35'%20width='12'%20height='26'%20rx='4'%20fill='%23141413'/%3E%3Cpath%20d='M34%2064l6%2018'%20stroke='%23141413'%20stroke-width='9'%20stroke-linecap='round'/%3E%3Cg%20fill='none'%20stroke='%23e4531b'%20stroke-width='7'%20stroke-linecap='round'%3E%3Cpath%20d='M82%2037a15%2015%200%200%201%200%2022'/%3E%3Cpath%20d='M93%2028a28%2028%200%200%201%200%2040'/%3E%3Cpath%20d='M104%2019a41%2041%200%200%201%200%2058'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<div class="topbar scrolled"><header class="wrap top">
+  <a class="brand" href="../../">
+    <svg viewBox="0 0 132 96" aria-hidden="true">
+      <path d="M14 38 70 16v64L14 58Z" fill="var(--accent)"/>
+      <rect x="5" y="35" width="12" height="26" rx="4" fill="var(--ink)"/>
+      <path d="M34 64l6 18" stroke="var(--ink)" stroke-width="9" stroke-linecap="round"/>
+      <g fill="none" stroke="var(--accent)" stroke-width="7" stroke-linecap="round"><path d="M82 37a15 15 0 0 1 0 22"/><path d="M93 28a28 28 0 0 1 0 40"/><path d="M104 19a41 41 0 0 1 0 58"/></g>
+    </svg>
+    <span class="brand-name">Megaphone</span>
+  </a>
+  <nav class="nav">
+    <a class="nav-link" href="../" hreflang="en" lang="en">English</a>
+    <a class="nav-link" href="https://github.com/2104178150-ai/megaphone" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+</header></div>
+
+<main class="wrap study">
+  <article>
+    <p class="note">2026 年 10 月 · 362 个仓库 · Megaphone 的一份小研究</p>
+    <h1>开源项目 README 怎么写：362 个新项目的数据</h1>
+    <p class="lede">我们用 Megaphone 的 21 项检查，给 2026 年 8–9 月新建的 362 个公开 GitHub 仓库打了分，按 star 数分四档，想看看「被人看到的新项目」和「没人看的」差在哪。</p>
+
+    <h2>结论先说</h2>
+    <ul>
+      <li><strong>被看到的项目，看起来更像「做完了」。</strong>和 5–99 星的项目比，100 星以上的项目更常有：首屏截图或动图（68% 对 40%）、快速开始（89% 对 74%）、开源协议（96% 对 81%）、发过版本（82% 对 63%）、徽章（66% 对 38%）、社区入口（51% 对 27%）、Issue 模板（50% 对 28%）、第二语言的 README（33% 对 15%）。</li>
+      <li><strong>有些东西两边完全没差别：</strong>仓库简介、一句话介绍、README 长度、功能列表、靠前的代码块、「为什么用它」、行为准则。</li>
+      <li><strong>分数和 star 数只是弱相关</strong>（Spearman ρ = 0.34）。100 星以上的项目三个里有一个拿到 80 分以上，100 星以下的七个里才有一个。</li>
+      <li><strong>小心「有星没 fork」的仓库。</strong>20–99 星、最近更新的 300 个新仓库里，有 67% 到 88% 一个 fork 都没有（一小时内搜了三次）。</li>
+    </ul>
+
+    <h2>哪些有差别，哪些没有</h2>
+    <p>100 星以上的 200 个仓库，对比 5–99 星的 162 个。<em>p</em> 是双侧 Fisher 精确检验；这样的样本量下，差距小于 10 个百分点左右的，可能只是偶然。</p>
+    <div class="table-scroll"><table>
+      <thead><tr><th>检查项</th><th class="n">100 星以上</th><th class="n">5–99 星</th><th class="n"><em>p</em></th></tr></thead>
+      <tbody>
+        <tr><td>首屏有截图、动图或视频</td><td class="n">68%</td><td class="n">40%</td><td class="n">&lt;0.001</td></tr>
+        <tr><td>徽章</td><td class="n">66%</td><td class="n">38%</td><td class="n">&lt;0.001</td></tr>
+        <tr><td>社区入口（Discussions，或 Discord / Telegram / 微信群链接）</td><td class="n">51%</td><td class="n">27%</td><td class="n">&lt;0.001</td></tr>
+        <tr><td>Issue 模板</td><td class="n">50%</td><td class="n">28%</td><td class="n">&lt;0.001</td></tr>
+        <tr><td>至少发过一个版本（Release）</td><td class="n">82%</td><td class="n">63%</td><td class="n">&lt;0.001</td></tr>
+        <tr><td>两种语言</td><td class="n">33%</td><td class="n">15%</td><td class="n">&lt;0.001</td></tr>
+        <tr><td>开源协议</td><td class="n">96%</td><td class="n">81%</td><td class="n">&lt;0.001</td></tr>
+        <tr><td>有「快速开始」</td><td class="n">89%</td><td class="n">74%</td><td class="n">&lt;0.001</td></tr>
+        <tr><td>一步就能试用（一条命令或一个网址）</td><td class="n">86%</td><td class="n">75%</td><td class="n">0.016</td></tr>
+        <tr><td>贡献指南</td><td class="n">56%</td><td class="n">44%</td><td class="n">0.020</td></tr>
+        <tr><td>仓库简介栏里填了官网或演示链接</td><td class="n">56%</td><td class="n">47%</td><td class="n">0.073</td></tr>
+        <tr><td>至少 3 个 topic</td><td class="n">63%</td><td class="n">54%</td><td class="n">0.086</td></tr>
+        <tr><td>「为什么用它」或对比</td><td class="n">25%</td><td class="n">19%</td><td class="n">0.16</td></tr>
+        <tr><td>行为准则</td><td class="n">22%</td><td class="n">19%</td><td class="n">0.52</td></tr>
+        <tr><td>README 靠前有代码块</td><td class="n">76%</td><td class="n">80%</td><td class="n">0.53</td></tr>
+        <tr><td>展示了能做什么（功能、示例）</td><td class="n">73%</td><td class="n">72%</td><td class="n">0.81</td></tr>
+        <tr><td>仓库简介、一句话介绍、150 词以上</td><td class="n">74–98%</td><td class="n">70–98%</td><td class="n">≥0.41</td></tr>
+        <tr><td>README 开头是标题</td><td class="n">87%</td><td class="n">94%</td><td class="n">0.034</td></tr>
+      </tbody>
+    </table></div>
+    <p>最后一行方向相反：越受欢迎的 README，越常用居中的 logo 或横幅开头，而不是一个标题。</p>
+
+    <p>按档位：</p>
+    <div class="table-scroll"><table>
+      <thead><tr><th>Star 数</th><th class="n">仓库数</th><th class="n">分数中位数</th><th class="n">80 分以上占比</th></tr></thead>
+      <tbody>
+        <tr><td>5–19</td><td class="n">100</td><td class="n">60</td><td class="n">12%</td></tr>
+        <tr><td>20–99</td><td class="n">62</td><td class="n">60.5</td><td class="n">16%</td></tr>
+        <tr><td>100–499</td><td class="n">100</td><td class="n">72.5</td><td class="n">28%</td></tr>
+        <tr><td>500+</td><td class="n">100</td><td class="n">74.5</td><td class="n">39%</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>发布前该做什么</h2>
+    <ul>
+      <li><strong>首屏就让人看到它在干活。</strong>截图或动图是我们找到的最大差距，而且发布前完全由你自己决定。</li>
+      <li><strong>发帖前先补上便宜的可信信号：</strong>开源协议，再打一个版本（Release）。</li>
+      <li><strong>剩下的别硬凑。</strong>徽章、社区入口、Issue 模板在 100 星以上的项目里也常见得多，但很多是有人来了之后才加的。这是相关，不是因果。</li>
+    </ul>
+
+    <h2>怎么测的</h2>
+    <p>2026-10-21 在 GitHub 搜索 2026-08-01 到 2026-09-30 新建、公开、不是 fork、没归档的仓库，按 star 分四档（5–19、20–99、100–499、500+），每档从最近更新的 300 个结果里随机抽 100 个。各档都排除了模板、awesome 列表、课程笔记、20 星以上 0 fork 的仓库和 1 个没有 README 的；20–99 档排除后只剩 62 个，就全部用上。只是一个时间点；评分只看 README 的结构，不看项目好不好；star 衡量的是关注，不是使用。我们只公布汇总数字，不公布仓库名单。</p>
+    <p><a href="https://github.com/2104178150-ai/megaphone/blob/main/research/2026-10-new-repos.zh-CN.md">完整方法、局限和自己跑一遍的脚本 →</a></p>
+
+    <div class="cta-box">
+      <p><strong>你的 README 能拿几分？</strong>Megaphone 的免费体检对任何公开 GitHub 仓库跑同样的 21 项检查，在你的浏览器里完成。</p>
+      <a class="cta-link" href="../../?lang=zh">去体检 →</a>
+    </div>
+  </article>
+</main>
+
+<footer class="wrap">
+  <span>Megaphone · MIT 协议 · <a href="https://github.com/2104178150-ai/megaphone">github.com/2104178150-ai/megaphone</a></span>
+</footer>
+</body>
+</html>
