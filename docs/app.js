@@ -121,7 +121,8 @@ const STRINGS = {
     sampleFix2: 'Put the demo in the Website field',
     sampleFix3: 'Publish a first release',
     showcaseT: 'What you get',
-    trust: '19 projects took the advice · token-pilot went 54 → 100',
+    pageTitle: 'Megaphone — README checker & launch readiness score for GitHub repos',
+    trust: '20 projects took the advice · token-pilot went 54 → 100',
     handCopy: 'Copy for your agent',
     handShow: 'Show the full prompt',
     reportFix: 'Fix these first',
@@ -212,7 +213,8 @@ const STRINGS = {
     sampleFix2: '侧栏 Website 填上演示链接',
     sampleFix3: '发一个 Release',
     showcaseT: '你会拿到这样一份报告',
-    trust: '已有 19 个项目照着建议改了 · token-pilot 从 54 分改到 100 分',
+    pageTitle: 'Megaphone — 开源项目 README 体检：GitHub 仓库发布准备度打分',
+    trust: '已有 20 个项目照着建议改了 · token-pilot 从 54 分改到 100 分',
     handCopy: '复制给 AI',
     handShow: '查看完整提示词',
     reportFix: '先改这几项',
@@ -278,6 +280,7 @@ function checkerUrl(repo) {
 
 function applyLanguage() {
   document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+  document.title = t('pageTitle');
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     const key = el.dataset.i18n;
     if (HTML_KEYS.has(key)) el.innerHTML = t(key);
