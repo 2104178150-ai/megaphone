@@ -44,6 +44,11 @@ on 26 November. Two can no longer be read (one repository is gone, one issue did
   the repo. That is too few to call a pattern.
 - **Chinese still did better:** 15 of 54 replied and 14 changed the repo, against 3 and 2 of 12 in English.
 
+**Note, 6 December 2026.** Since 24 November we opened 5 more issues: 73 in all by 4 December.
+Replies are still at 18 and repos changed the way we suggested went from at least 16 to 20, as the main README
+says. Three of those four changes came with no reply at all; the latest closed our issue with the commit that made
+the changes. The table above is still the 26 November re-count.
+
 Everything below this section still describes the first 47 issues, as of 14 November.
 
 ## The numbers
