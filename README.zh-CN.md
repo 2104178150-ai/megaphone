@@ -56,7 +56,7 @@ claude plugin install megaphone@megaphone
 
 截至 2026 年 12 月 5 日，我们给新项目开了 73 个提具体建议的 issue，18 位作者回复，20 个仓库照着建议改了。[哪类建议会被采纳、作者多快回复 →](research/2026-11-outreach.zh-CN.md)
 
-**新项目被看到，差在哪：**[362 个新仓库的体检数据](research/2026-10-new-repos.zh-CN.md)——100 星以上的项目 68% 首屏有截图，5–99 星的只有 40%。
+**新项目被看到，差在哪：**[362 个新仓库的体检数据](research/2026-10-new-repos.zh-CN.md)——100 星以上的项目 68% 首屏有截图，5–99 星的只有 40%。[网页版 →](https://2104178150-ai.github.io/megaphone/readme-study/zh/)
 
 ## 为什么做这个
 
