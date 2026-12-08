@@ -730,6 +730,39 @@ def _api(path, token, optional=False):
         raise FetchError("network problem while reading %s: %s" % (path, e))
 
 
+CONTRIBUTING_RE = re.compile(r"^contributing(\.[a-z0-9]+)?$", re.I)
+COC_RE = re.compile(r"^code[_-]of[_-]conduct(\.[a-z0-9]+)?$", re.I)
+
+
+def with_private_community_files(repo, community, token):
+    """GitHub's community profile only covers public repos, so a private repo would lose C4 and D5.
+    For private repos, look in root, .github/ and docs/ (at most 3 calls, only while one is missing)."""
+    if not repo.get("private"):
+        return community
+    files = dict(((community or {}).get("files")) or {})
+    for d in ("", ".github", "docs"):
+        if present(files.get("contributing")) and (present(files.get("code_of_conduct")) or present(files.get("code_of_conduct_file"))):
+            break
+        try:
+            items = _api("/repos/%s/contents%s" % (repo["full_name"], "/" + d if d else ""), token, optional=True)
+        except RateLimited:
+            raise
+        except FetchError:
+            items = None
+        if not isinstance(items, list):
+            continue
+        for it in items:
+            if not isinstance(it, dict) or it.get("type") != "file" or not isinstance(it.get("name"), str):
+                continue
+            if not present(files.get("contributing")) and CONTRIBUTING_RE.match(it["name"]):
+                files["contributing"] = {"path": it.get("path")}
+            if not present(files.get("code_of_conduct")) and not present(files.get("code_of_conduct_file")) and COC_RE.match(it["name"]):
+                files["code_of_conduct_file"] = {"path": it.get("path")}
+    out = dict(community or {})
+    out["files"] = files
+    return out
+
+
 def fetch_repo_data(full_name, token=None):
     repo = _api("/repos/" + full_name, token)
     name = repo["full_name"]
@@ -756,6 +789,7 @@ def fetch_repo_data(full_name, token=None):
             raise
         except FetchError:
             templates = False
+    community = with_private_community_files(repo, community, token)
     data = {"repo": repo, "readme": readme, "community": community, "releases": releases, "issueTemplates": templates}
     try:  # unscored C2 evidence: when a person (not a bot) last committed
         data["commits"] = _api("/repos/%s/commits?per_page=30" % name, token, optional=True)

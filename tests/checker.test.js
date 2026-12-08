@@ -325,6 +325,40 @@ atest('rate limit and rejected token become typed errors', async () => {
   } catch (e) { ok(e instanceof FetchError && e.kind === 'badtoken', e.message); }
 });
 
+atest('private repos look CONTRIBUTING and the code of conduct up directly (community profile is public-only)', async () => {
+  const base = fakeFetch({ templates: {} });
+  const listings = {
+    '/repos/acme/rocket/contents': [{ type: 'file', name: 'README.md', path: 'README.md' }],
+    '/repos/acme/rocket/contents/.github': [{ type: 'file', name: 'CONTRIBUTING.md', path: '.github/CONTRIBUTING.md' }],
+    '/repos/acme/rocket/contents/docs': [{ type: 'file', name: 'CODE_OF_CONDUCT.md', path: 'docs/CODE_OF_CONDUCT.md' }],
+  };
+  const make = (priv, limited = false) => {
+    const f = async (url, opts) => {
+      if (url.endsWith('/repos/acme/rocket')) return { ...(await base(url, opts)), json: async () => ({ ...GOOD_DATA.repo, private: priv }) };
+      // GitHub answers 404 for a private repo's community profile.
+      if (priv && url.includes('/community/profile')) return { ok: false, status: 404, headers: { get: () => null }, json: async () => ({}) };
+      const path = url.replace('https://api.github.com', '');
+      if (limited && path.startsWith('/repos/acme/rocket/contents') && !path.includes('ISSUE_TEMPLATE')) {
+        return { ok: false, status: 403, headers: { get: (h) => (h === 'x-ratelimit-remaining' ? '0' : h === 'x-ratelimit-reset' ? '2000000000' : null) }, json: async () => ({}) };
+      }
+      if (listings[path]) return { ok: true, status: 200, headers: { get: () => null }, json: async () => listings[path] };
+      return base(url, opts);
+    };
+    return f;
+  };
+  try {
+    await fetchRepoData('acme/rocket', { fetchImpl: make(true, true), token: 't' });
+    throw new Error('expected a rate error');
+  } catch (e) { ok(e instanceof FetchError && e.kind === 'rate', 'rate limit on a folder listing is not swallowed: ' + e.message); }
+  const d = await fetchRepoData('acme/rocket', { fetchImpl: make(true), token: 't' });
+  eq(d.community.files.contributing.path, '.github/CONTRIBUTING.md', 'contributing');
+  eq(d.community.files.code_of_conduct_file.path, 'docs/CODE_OF_CONDUCT.md', 'coc');
+  eq(d.apiCalls, 7, 'repo + community + releases + issue-form folder + 3 folders');
+  const p = await fetchRepoData('acme/rocket', { fetchImpl: make(false) });
+  eq(p.apiCalls, 3, 'public repo: no extra calls');
+  ok(!p.community.files.contributing, 'public repo keeps the profile as is');
+});
+
 // Shared with tests/test_audit.py: the Python port must give the same points.
 atest('shared rubric cases (parity with audit.py)', async () => {
   const fx = await (await fetch(new URL('fixtures/rubric-cases.json', import.meta.url))).json();

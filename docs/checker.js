@@ -836,7 +836,7 @@ export async function fetchRepoData(fullName, { fetchImpl = fetch, token = null 
     const dir = await get(`/repos/${repo.full_name}/contents/.github/ISSUE_TEMPLATE`, { optional: true }).catch(softFail);
     issueTemplates = Array.isArray(dir) && dir.length > 0;
   }
-  const data = { repo, readme, community, releases: releases || [], issueTemplates };
+  const data = { repo, readme, community: await withPrivateCommunityFiles(repo, community, get, softFail), releases: releases || [], issueTemplates };
   // When raw.githubusercontent.com is blocked (the README came from the API), skip the SKILL.md downloads
   // so the score isn't held up by more timeouts; SK1/SK2 then say "unknown".
   const rawBlocked = rawReadme === null;
@@ -849,6 +849,27 @@ export async function fetchRepoData(fullName, { fetchImpl = fetch, token = null 
     } catch (_) { /* unscored extras: never lose the score over them */ }
   }
   return { ...data, rate, apiCalls };
+}
+
+// GitHub's community profile only covers public repos, so a private repo checked with a token would lose
+// C4 (CONTRIBUTING) and D5 (code of conduct). For private repos, look in the three folders GitHub reads them
+// from (root, .github/, docs/) — at most 3 API calls, and only while one of the two is still missing.
+const CONTRIBUTING_RE = /^contributing(\.[a-z0-9]+)?$/i;
+const COC_RE = /^code[_-]of[_-]conduct(\.[a-z0-9]+)?$/i;
+async function withPrivateCommunityFiles(repo, community, get, softFail) {
+  if (!repo.private) return community;
+  const files = { ...((community && community.files) || {}) };
+  for (const dir of ['', '.github', 'docs']) {
+    if (files.contributing && (files.code_of_conduct || files.code_of_conduct_file)) break;
+    const list = await get(`/repos/${repo.full_name}/contents${dir ? '/' + dir : ''}`, { optional: true }).catch(softFail);
+    if (!Array.isArray(list)) continue;
+    for (const item of list) {
+      if (!item || item.type !== 'file' || typeof item.name !== 'string') continue;
+      if (!files.contributing && CONTRIBUTING_RE.test(item.name)) files.contributing = { path: item.path };
+      if (!files.code_of_conduct && !files.code_of_conduct_file && COC_RE.test(item.name)) files.code_of_conduct_file = { path: item.path };
+    }
+  }
+  return { ...(community || {}), files };
 }
 
 // SKILL.md files and .claude-plugin/ for the unscored SK checks: one API call for the file tree, the

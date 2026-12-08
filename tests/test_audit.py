@@ -91,5 +91,53 @@ class HumanCommitNoteTest(unittest.TestCase):
         self.assertEqual(audit.human_commit_note(odd), " (no human commit in the last 3 commits)")
 
 
+
+class PrivateCommunityFilesTest(unittest.TestCase):
+    """GitHub's community profile is public-only: private repos look CONTRIBUTING / CODE_OF_CONDUCT up directly."""
+
+    def setUp(self):
+        self.calls = []
+        self._api = audit._api
+        listings = {
+            "/repos/acme/secret/contents": [{"type": "file", "name": "README.md", "path": "README.md"},
+                                            {"type": "dir", "name": "docs", "path": "docs"}],
+            "/repos/acme/secret/contents/.github": [{"type": "file", "name": "CONTRIBUTING.md", "path": ".github/CONTRIBUTING.md"}],
+            "/repos/acme/secret/contents/docs": [{"type": "file", "name": "code-of-conduct.md", "path": "docs/code-of-conduct.md"}],
+        }
+
+        def fake(path, token, optional=False):
+            self.calls.append(path)
+            return listings.get(path)
+        audit._api = fake
+
+    def tearDown(self):
+        audit._api = self._api
+
+    def test_private_repo_finds_both_files(self):
+        c = audit.with_private_community_files({"private": True, "full_name": "acme/secret"}, None, "t")
+        self.assertEqual(c["files"]["contributing"]["path"], ".github/CONTRIBUTING.md")
+        self.assertEqual(c["files"]["code_of_conduct_file"]["path"], "docs/code-of-conduct.md")
+        self.assertEqual(len(self.calls), 3)
+
+    def test_public_repo_makes_no_extra_calls(self):
+        community = {"files": {}}
+        self.assertIs(audit.with_private_community_files({"private": False, "full_name": "acme/secret"}, community, None), community)
+        self.assertEqual(self.calls, [])
+
+    def test_stops_once_both_are_known(self):
+        c = audit.with_private_community_files(
+            {"private": True, "full_name": "acme/secret"},
+            {"files": {"contributing": {"path": "CONTRIBUTING.md"}, "code_of_conduct": {"key": "x"}}}, "t")
+        self.assertEqual(self.calls, [])
+        self.assertEqual(c["files"]["contributing"]["path"], "CONTRIBUTING.md")
+
+    def test_rate_limit_on_a_folder_listing_still_raises(self):
+        def limited(path, token, optional=False):
+            raise audit.RateLimited("rate")
+        audit._api = limited
+        with self.assertRaises(audit.RateLimited):
+            audit.with_private_community_files({"private": True, "full_name": "acme/secret"}, None, "t")
+
+
 if __name__ == "__main__":
     unittest.main()
