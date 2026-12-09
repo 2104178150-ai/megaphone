@@ -732,11 +732,13 @@ def _api(path, token, optional=False):
 
 CONTRIBUTING_RE = re.compile(r"^contributing(\.[a-z0-9]+)?$", re.I)
 COC_RE = re.compile(r"^code[_-]of[_-]conduct(\.[a-z0-9]+)?$", re.I)
+ISSUE_TEMPLATE_RE = re.compile(r"^issue_template(\.[a-z0-9]+)?$", re.I)
 
 
 def with_private_community_files(repo, community, token):
     """GitHub's community profile only covers public repos, so a private repo would lose C4 and D5.
-    For private repos, look in root, .github/ and docs/ (at most 3 calls, only while one is missing)."""
+    For private repos, look in root, .github/ and docs/ (at most 3 calls, only while one is missing).
+    The same listings also catch the older single-file ISSUE_TEMPLATE.md for C5, at no extra cost."""
     if not repo.get("private"):
         return community
     files = dict(((community or {}).get("files")) or {})
@@ -758,6 +760,8 @@ def with_private_community_files(repo, community, token):
                 files["contributing"] = {"path": it.get("path")}
             if not present(files.get("code_of_conduct")) and not present(files.get("code_of_conduct_file")) and COC_RE.match(it["name"]):
                 files["code_of_conduct_file"] = {"path": it.get("path")}
+            if not present(files.get("issue_template")) and ISSUE_TEMPLATE_RE.match(it["name"]):
+                files["issue_template"] = {"path": it.get("path")}
     out = dict(community or {})
     out["files"] = files
     return out

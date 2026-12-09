@@ -100,6 +100,7 @@ class PrivateCommunityFilesTest(unittest.TestCase):
         self._api = audit._api
         listings = {
             "/repos/acme/secret/contents": [{"type": "file", "name": "README.md", "path": "README.md"},
+                                            {"type": "file", "name": "issue_template.md", "path": "issue_template.md"},
                                             {"type": "dir", "name": "docs", "path": "docs"}],
             "/repos/acme/secret/contents/.github": [{"type": "file", "name": "CONTRIBUTING.md", "path": ".github/CONTRIBUTING.md"}],
             "/repos/acme/secret/contents/docs": [{"type": "file", "name": "code-of-conduct.md", "path": "docs/code-of-conduct.md"}],
@@ -117,6 +118,7 @@ class PrivateCommunityFilesTest(unittest.TestCase):
         c = audit.with_private_community_files({"private": True, "full_name": "acme/secret"}, None, "t")
         self.assertEqual(c["files"]["contributing"]["path"], ".github/CONTRIBUTING.md")
         self.assertEqual(c["files"]["code_of_conduct_file"]["path"], "docs/code-of-conduct.md")
+        self.assertEqual(c["files"]["issue_template"]["path"], "issue_template.md")
         self.assertEqual(len(self.calls), 3)
 
     def test_public_repo_makes_no_extra_calls(self):
@@ -130,6 +132,7 @@ class PrivateCommunityFilesTest(unittest.TestCase):
             {"files": {"contributing": {"path": "CONTRIBUTING.md"}, "code_of_conduct": {"key": "x"}}}, "t")
         self.assertEqual(self.calls, [])
         self.assertEqual(c["files"]["contributing"]["path"], "CONTRIBUTING.md")
+        self.assertNotIn("issue_template", c["files"])  # no extra calls just for the old template
 
     def test_rate_limit_on_a_folder_listing_still_raises(self):
         def limited(path, token, optional=False):

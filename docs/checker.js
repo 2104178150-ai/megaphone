@@ -854,8 +854,10 @@ export async function fetchRepoData(fullName, { fetchImpl = fetch, token = null 
 // GitHub's community profile only covers public repos, so a private repo checked with a token would lose
 // C4 (CONTRIBUTING) and D5 (code of conduct). For private repos, look in the three folders GitHub reads them
 // from (root, .github/, docs/) — at most 3 API calls, and only while one of the two is still missing.
+// The same listings also catch the older single-file issue template (ISSUE_TEMPLATE.md) for C5, at no extra cost.
 const CONTRIBUTING_RE = /^contributing(\.[a-z0-9]+)?$/i;
 const COC_RE = /^code[_-]of[_-]conduct(\.[a-z0-9]+)?$/i;
+const ISSUE_TEMPLATE_RE = /^issue_template(\.[a-z0-9]+)?$/i;
 async function withPrivateCommunityFiles(repo, community, get, softFail) {
   if (!repo.private) return community;
   const files = { ...((community && community.files) || {}) };
@@ -867,6 +869,7 @@ async function withPrivateCommunityFiles(repo, community, get, softFail) {
       if (!item || item.type !== 'file' || typeof item.name !== 'string') continue;
       if (!files.contributing && CONTRIBUTING_RE.test(item.name)) files.contributing = { path: item.path };
       if (!files.code_of_conduct && !files.code_of_conduct_file && COC_RE.test(item.name)) files.code_of_conduct_file = { path: item.path };
+      if (!files.issue_template && ISSUE_TEMPLATE_RE.test(item.name)) files.issue_template = { path: item.path };
     }
   }
   return { ...(community || {}), files };

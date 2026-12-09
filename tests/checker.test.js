@@ -329,7 +329,7 @@ atest('private repos look CONTRIBUTING and the code of conduct up directly (comm
   const base = fakeFetch({ templates: {} });
   const listings = {
     '/repos/acme/rocket/contents': [{ type: 'file', name: 'README.md', path: 'README.md' }],
-    '/repos/acme/rocket/contents/.github': [{ type: 'file', name: 'CONTRIBUTING.md', path: '.github/CONTRIBUTING.md' }],
+    '/repos/acme/rocket/contents/.github': [{ type: 'file', name: 'CONTRIBUTING.md', path: '.github/CONTRIBUTING.md' }, { type: 'file', name: 'ISSUE_TEMPLATE.md', path: '.github/ISSUE_TEMPLATE.md' }],
     '/repos/acme/rocket/contents/docs': [{ type: 'file', name: 'CODE_OF_CONDUCT.md', path: 'docs/CODE_OF_CONDUCT.md' }],
   };
   const make = (priv, limited = false) => {
@@ -353,6 +353,7 @@ atest('private repos look CONTRIBUTING and the code of conduct up directly (comm
   const d = await fetchRepoData('acme/rocket', { fetchImpl: make(true), token: 't' });
   eq(d.community.files.contributing.path, '.github/CONTRIBUTING.md', 'contributing');
   eq(d.community.files.code_of_conduct_file.path, 'docs/CODE_OF_CONDUCT.md', 'coc');
+  eq(d.community.files.issue_template.path, '.github/ISSUE_TEMPLATE.md', 'older single-file issue template');
   eq(d.apiCalls, 7, 'repo + community + releases + issue-form folder + 3 folders');
   const p = await fetchRepoData('acme/rocket', { fetchImpl: make(false) });
   eq(p.apiCalls, 3, 'public repo: no extra calls');
