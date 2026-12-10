@@ -56,7 +56,7 @@ Needs: a coding agent that supports skills, and Python 3.8+ for the bundled scri
 | [NutsSkills](examples/case-nutsskills/) | 75 → 79 | a one-line About and a README for its music skill; the score only sees the first |
 | [FormFlow](examples/case-formflow/) | 70 → 74 | a release and a 42-second demo video within 36 hours; a much shorter README the score counts as −4 |
 
-As of 5 December 2026 we had opened 73 issues with specific suggestions on new projects; 18 authors replied and 20 repos were changed the way we suggested. [Which fixes get taken, and how fast authors reply →](research/2026-11-outreach.md)
+As of 10 December 2026 we had opened 75 issues with specific suggestions on new projects; 18 authors replied and 20 repos were changed the way we suggested. [Which fixes get taken, and how fast authors reply →](research/2026-11-outreach.md)
 
 **See what separates new projects that get noticed:** [362 new repos, scored](research/2026-10-new-repos.md) —
 a screenshot in the first screen: 68% of those with 100+ stars, 40% of those with 5–99. [Read it as a web page →](https://2104178150-ai.github.io/megaphone/readme-study/)
