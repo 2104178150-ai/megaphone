@@ -52,6 +52,10 @@ the changes. The table above is still the 26 November re-count.
 **Note, 11 December 2026.** 75 issues, 18 replies, 21 repos changed. The new one is an English-language
 project that made all three suggested changes and closed our issue with that commit, again without a reply.
 
+**Note, 12 December 2026.** 75 issues, 18 replies, 22 repos changed. The new one is a Chinese-language
+project that made two of our three suggestions eight days after our issue, without a reply; the main one (adding a
+licence) is still not done.
+
 Everything below this section still describes the first 47 issues, as of 14 November.
 
 ## The numbers
