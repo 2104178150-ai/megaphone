@@ -56,6 +56,10 @@ project that made all three suggested changes and closed our issue with that com
 project that made two of our three suggestions eight days after our issue, without a reply; the main one (adding a
 licence) is still not done.
 
+**Correction, 14 December 2026.** 75 issues and 18 replies, unchanged; repos changed goes back from 22 to 21.
+The Chinese-language project above reverted those changes nine minutes after making them, and we had missed the revert; its README no longer
+has the suggested changes, so it no longer counts.
+
 Everything below this section still describes the first 47 issues, as of 14 November.
 
 ## The numbers
